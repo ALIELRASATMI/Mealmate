@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>MealMate</title>
+<meta name="claude:search" content="MealMate is a bilingual (German and English) vegetarian meal planner for the phone. It builds a 7-day plan with breakfast, lunch and dinner, merges ingredients into a shopping list, offers two weekly meal-prep sessions with a checklist and an optional pantry. Warm cream and dark green look. Similar to a weekly meal prep and grocery list app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121813" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MealMate"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--bg:#f4efe4;--cd:#fbf8f0;--ink:#1f2620;--mu:#6a7166;--g:#24503c;--ln:#e2dac8;--hi:#e6eddd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121813;--cd:#1b241d;--ink:#ece6d6;--mu:#9aa296;--g:#93c9a6;--ln:#2b392f;--hi:#243429;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121813;--cd:#1b241d;--ink:#ece6d6;--mu:#9aa296;--g:#93c9a6;--ln:#2b392f;--hi:#243429;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"SF Pro Text",system-ui,sans-serif;padding-bottom:96px;-webkit-font-smoothing:antialiased}
+h1,h2,.sr{font-family:"New York","Iowan Old Style",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h1{font-size:34px;line-height:1.1;margin:10px 0 4px}h2{font-size:22px;margin:28px 0 6px}
+.w{max-width:560px;margin:auto;padding:12px 20px}
+small{color:var(--mu);display:block;font-size:13.5px}
+.c{background:var(--cd);border-radius:20px;padding:16px 18px;margin:12px 0;box-shadow:0 0 0 1px var(--ln)}
+.c.cur{box-shadow:0 0 0 1.5px var(--g)}
+.r{display:flex;gap:10px;align-items:center}.wr{flex-wrap:wrap;margin-top:12px}.g1{flex:1;min-width:0}
+.sr{font-size:20px;display:block;line-height:1.25;margin:3px 0}
+.sl{display:flex;align-items:center;gap:6px;color:var(--g);font-size:13.5px;font-weight:600}
+.i{flex:none}.em,.mr .i{color:var(--g)}
+button,select,input,textarea{font:inherit;color:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;border:0;border-radius:22px;padding:0 16px;background:var(--hi);color:var(--g);font-weight:600}
+.b.f{background:var(--g);color:var(--bg)}
+.mr{width:100%;text-align:left;min-height:52px;background:none;border:0;border-top:1px solid var(--ln);padding:8px 0;display:flex;gap:12px;align-items:center}
+.mr.cur{background:var(--hi);border-radius:12px;padding-left:10px;padding-right:10px}
+.dn{opacity:.55}.sk{opacity:.4;text-decoration:line-through}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--cd);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+nav button{background:none;border:0;min-height:60px;font-size:11px;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav button span{display:flex;line-height:0}nav .on{color:var(--g);font-weight:700}
+.sh{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:20}
+.sh>div{background:var(--bg);width:100%;max-width:560px;margin:0 auto;max-height:88%;overflow:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.it{display:flex;gap:12px;align-items:center;min-height:50px;border-top:1px solid var(--ln)}
+.it input{width:22px;height:22px;accent-color:var(--g)}.it span{flex:1}.it.x{opacity:.45;text-decoration:line-through}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;border:1px solid var(--ln);border-radius:12px;background:var(--cd);padding:0 12px}
+textarea{padding:8px 12px}
+.ch{display:flex;gap:6px;overflow-x:auto}.ch .b{white-space:nowrap}
+</style></head>
+<body><div class="w"><div id="app"></div></div><nav id="nav"></nav><div id="sh"></div>
+<script>
+const T={de:{today:"Heute",week:"Wochenplan",prep:"Meal Prep",shop:"Einkauf",rec:"Rezepte",b:"Frühstück",l:"Mittagessen",d:"Abendessen",open:"Rezept",swap:"Tauschen",prot:"Protein",gen:"Ganze Woche neu planen",gd:"Tag neu planen",pc:"Stk.",all:"Alle",ing:"Zutaten",por:"Portionen",set:"Einstellungen",ex:"Export (Backup)",im:"Import",cp:"Kopieren",add:"Hinzufügen",pan:"Vorrat (optional)",man:"Eigener Artikel …",none:"Nichts einzukaufen.",min:"Min.",est:"≈ geschätzt aus Durchschnittswerten pro 100 g",nx:"Nächste Mahlzeit",left:"offene Artikel",sA:"Session A",sB:"Session B",to:"bis",tgt:"Zielzeit",split:"Session B beginnt am",over:"über der Zielzeit",ok2:"innerhalb der Zielzeit",act:"aktiv",tot:"gesamt",ut:"Utensilien",st:"Lagerung",stx:"Gekochtes rasch abkühlen lassen (innerhalb von 2 Stunden), luftdicht im Kühlschrank lagern und innerhalb von 3 Tagen essen, sonst einfrieren.",np:"Keine Meal-Prep-Gerichte in dieser Session.",oven:"Backofen auf 200 °C vorheizen",chop:"Gemüse waschen und schneiden",grain:"Getreide kochen",roast:"Gemüse rösten",protn:"Tofu/Tempeh anbraten",leg:"Hülsenfrüchte vorbereiten",sauce:"Sauce/Curry-Basis kochen",port:"Portionieren und beschriften",srch:"Suchen …",lang:"Sprache",ok:"Schließen",imok:"Import abgeschlossen.",imer:"Ungültige Daten.",pot:"Topf",pan2:"Pfanne",sheet:"Backblech",knife:"Messer und Brett",box:"Vorratsdosen",note:"Datenschutz: Alles bleibt lokal in diesem Browser.",newr:"Neues Rezept",rname:"Name des Rezepts",mpok:"Meal-Prep-tauglich",steps:"Zubereitung",stph:"Ein Schritt pro Zeile",save:"Speichern",edit:"Bearbeiten",del:"Löschen",sure:"Wirklich löschen?",dup:"Als eigenes Rezept kopieren",need:"Bitte Name, Zutaten und Dauer angeben.",newi:"Neue Zutat",pp:"Protein pro 100 g/ml oder Stück",pnote:"Leer lassen, wenn unbekannt: Protein wird dann als Mindestwert (≥) angezeigt.",move:"Verschieben"},
+en:{today:"Today",week:"Week plan",prep:"Meal prep",shop:"Shopping",rec:"Recipes",b:"Breakfast",l:"Lunch",d:"Dinner",open:"Recipe",swap:"Swap",prot:"protein",gen:"Replan whole week",gd:"Replan day",pc:"pcs",all:"All",ing:"Ingredients",por:"Portions",set:"Settings",ex:"Export (backup)",im:"Import",cp:"Copy",add:"Add",pan:"Pantry (optional)",man:"Custom item …",none:"Nothing to buy.",min:"min",est:"≈ estimated from average values per 100 g",nx:"Next meal",left:"open items",sA:"Session A",sB:"Session B",to:"to",tgt:"Target time",split:"Session B starts on",over:"over target time",ok2:"within target time",act:"active",tot:"total",ut:"Equipment",st:"Storage",stx:"Cool cooked food quickly (within 2 hours), store airtight in the fridge and eat within 3 days, otherwise freeze.",np:"No meal-prep dishes in this session.",oven:"Preheat oven to 200 °C",chop:"Wash and chop vegetables",grain:"Cook grains",roast:"Roast vegetables",protn:"Pan-fry tofu/tempeh",leg:"Prepare legumes",sauce:"Cook sauce/curry base",port:"Portion and label",srch:"Search …",lang:"Language",ok:"Close",imok:"Import complete.",imer:"Invalid data.",pot:"Pot",pan2:"Pan",sheet:"Baking tray",knife:"Knife and board",box:"Storage boxes",note:"Privacy: everything stays local in this browser.",newr:"New recipe",rname:"Recipe name",mpok:"Meal-prep friendly",steps:"Method",stph:"One step per line",save:"Save",edit:"Edit",del:"Delete",sure:"Really delete?",dup:"Copy as my recipe",need:"Please add a name, ingredients and a duration.",newi:"New ingredient",pp:"Protein per 100 g/ml or piece",pnote:"Leave empty if unknown: protein is then shown as a minimum (≥).",move:"Move"}};
+const DN=[["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]];
+const CN={p:["Obst und Gemüse","Fruit and vegetables"],d:["Milchprodukte und Eier","Dairy and eggs"],pr:["Proteinquellen","Protein sources"],g:["Getreide und Backwaren","Grains and bakery"],c:["Konserven und Trockenwaren","Canned and dry goods"],s:["Gewürze und Saucen","Spices and sauces"],m:["Sonstiges","Other"]};
+const CAT=["p","d","pr","g","c","s","m"],SL=["b","l","d"]; 
+const P={today:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",week:"M4 5h16v15H4zM4 10h16M9 3v4M15 3v4",prep:"M4 11h16a8 8 0 01-8 9 8 8 0 01-8-9zM8 7c0-1.5 1.5-1.5 1.5-3M13 7c0-1.5 1.5-1.5 1.5-3",shop:"M5 7h15l-1.5 9h-12zM5 7L4 3H2M9 20h.01M17 20h.01",rec:"M5 4h6a3 3 0 013 3v13a2 2 0 00-2-2H5zM19 4h-5v14h5z",sun:"M12 8a4 4 0 100 8 4 4 0 100-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5",bowl:"M3 11h18a9 9 0 01-9 9 9 9 0 01-9-9zM8 7c0-1.5 1.5-1.5 1.5-3M13 7c0-1.5 1.5-1.5 1.5-3",moon:"M20 14A8 8 0 1110 4a6.5 6.5 0 0010 10z",check:"M5 12l5 5 9-10",skip:"M6 5l8 7-8 7M18 5v14",x:"M6 6l12 12M18 6L6 18",star:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",sliders:"M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6",regen:"M20 12a8 8 0 11-2.3-5.7M20 4v5h-5",chev:"M9 6l6 6-6 6",move:"M4 8h14l-3-3M20 16H6l3 3"};
+const ic=(n,f,z)=>`<svg class="i" viewBox="0 0 24 24" width="${z||20}" height="${z||20}" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const EM=[ic("sun"),ic("bowl"),ic("moon")],SE={b:EM[0],l:EM[1],d:EM[2]};
+// [de,en,category,protein per 100 g/ml (or per piece),unit]
+const I={oat:["Haferflocken","Rolled oats","g",13.5,"g"],bread:["Vollkornbrot","Wholegrain bread","g",9,"g"],rice:["Vollkornreis","Brown rice","g",7.5,"g"],pasta:["Vollkornnudeln","Wholewheat pasta","g",12,"g"],quin:["Quinoa","Quinoa","g",14,"g"],skyr:["Skyr","Skyr","d",11,"g"],cott:["Hüttenkäse","Cottage cheese","d",11,"g"],feta:["Feta","Feta","d",14,"g"],egg:["Eier","Eggs","d",6.5,"pc"],tofu:["Tofu","Tofu","pr",13,"g"],tempeh:["Tempeh","Tempeh","pr",19,"g"],edam:["Edamame (TK)","Edamame (frozen)","pr",12,"g"],lent:["Rote Linsen","Red lentils","c",24,"g"],chick:["Kichererbsen (Dose)","Chickpeas (canned)","c",7,"g"],bean:["Schwarze Bohnen (Dose)","Black beans (canned)","c",7,"g"],pb:["Erdnussmus","Peanut butter","c",25,"g"],chia:["Chiasamen","Chia seeds","c",17,"g"],nuts:["Walnüsse","Walnuts","c",15,"g"],tomc:["Dosentomaten","Canned tomatoes","c",1.2,"g"],coco:["Kokosmilch","Coconut milk","c",2,"ml"],berry:["Beeren (TK)","Berries (frozen)","p",1,"g"],banana:["Bananen","Bananas","p",1.3,"pc"],broc:["Brokkoli","Broccoli","p",3,"g"],spin:["Spinat","Spinach","p",3,"g"],zuc:["Zucchini","Zucchini","p",1.2,"g"],pep:["Paprika","Bell pepper","p",1,"g"],tom:["Tomaten","Tomatoes","p",0.9,"g"],onion:["Zwiebeln","Onions","p",1.1,"g"],carr:["Karotten","Carrots","p",0.9,"g"],sweet:["Süßkartoffeln","Sweet potatoes","p",1.6,"g"],mush:["Champignons","Mushrooms","p",3,"g"],cuc:["Gurke","Cucumber","p",0.7,"g"],soy:["Sojasauce","Soy sauce","s",8,"ml"],hum:["Hummus","Hummus","s",8,"g"],curry:["Currypaste","Curry paste","s",2,"g"],oil:["Olivenöl","Olive oil","s",0,"ml"]};
+// id, de, en, slot, minutes, ingredients per portion
+const ST={
+b1:["Haferflocken, Skyr und Chiasamen verrühren, abgedeckt über Nacht kühlen.|Mit Beeren servieren.","Stir oats, skyr and chia together, cover and chill overnight.|Top with berries."],
+b2:["Skyr in eine Schale geben.|Haferflocken, Bananenscheiben und gehackte Walnüsse darauf verteilen.","Spoon the skyr into a bowl.|Top with oats, sliced banana and chopped walnuts."],
+b3:["Öl in einer Pfanne erhitzen, verquirlte Eier bei mittlerer Hitze stocken lassen.|Auf getoastetem Brot mit Tomatenscheiben servieren.","Heat the oil in a pan and cook the beaten eggs gently until set.|Serve on toast with sliced tomato."],
+b4:["Haferflocken mit Wasser oder Milch aufkochen und unter Rühren quellen lassen.|Erdnussmus einrühren, Banane darüber geben.","Simmer the oats with water or milk, stirring, until thick.|Stir in the peanut butter and top with banana."],
+b5:["Brot toasten.|Mit Hüttenkäse, Gurken- und Tomatenscheiben belegen.","Toast the bread.|Top with cottage cheese, cucumber and tomato slices."],
+b6:["Eier verquirlen und in heißem Öl stocken lassen.|Spinat und Feta darauf geben, zusammenklappen und kurz durchwärmen.","Beat the eggs and cook them in hot oil.|Add spinach and feta, fold over and warm through."],
+b7:["Chiasamen mit Skyr und etwas Wasser verrühren, mindestens 2 Stunden quellen lassen.|Mit Beeren und Walnüssen servieren.","Stir chia into skyr with a little water and let it swell for at least 2 hours.|Serve with berries and walnuts."],
+l1:["Quinoa nach Packungsangabe kochen und abkühlen lassen.|Gemüse würfeln, Kichererbsen abspülen.|Alles mit Feta und Öl mischen.","Cook the quinoa as directed and let it cool.|Dice the vegetables and rinse the chickpeas.|Mix everything with feta and oil."],
+l2:["Zwiebeln und Currypaste anschwitzen.|Linsen, Kokosmilch und etwa 250 ml Wasser pro Portion zugeben, 15 bis 20 Minuten köcheln.|Spinat unterrühren und mit Reis servieren.","Sauté the onions and curry paste.|Add lentils, coconut milk and about 250 ml water per portion and simmer 15 to 20 minutes.|Stir in the spinach and serve with rice."],
+l3:["Reis kochen.|Tofu würfeln und in der Pfanne goldbraun braten.|Brokkoli und Karotten mitgaren und mit Sojasauce abschmecken.","Cook the rice.|Dice the tofu and fry until golden.|Add broccoli and carrots, cook until tender and season with soy sauce."],
+l4:["Reis kochen.|Bohnen abspülen und mit Paprika, Tomaten und Zwiebeln mischen oder kurz erwärmen.|Mit Skyr als Topping servieren.","Cook the rice.|Rinse the beans and mix or briefly warm them with pepper, tomatoes and onion.|Serve topped with skyr."],
+l5:["Nudeln kochen, Edamame in den letzten 3 Minuten mitgaren.|Abschrecken und mit Gurke, Paprika und Sojasauce mischen.","Cook the pasta, adding the edamame for the last 3 minutes.|Rinse cold and mix with cucumber, pepper and soy sauce."],
+l6:["Quinoa kochen.|Karotte und Gurke schneiden.|Mit Kichererbsen und Hummus anrichten.","Cook the quinoa.|Cut the carrot and cucumber.|Arrange with chickpeas and hummus."],
+l7:["Süßkartoffeln würfeln und mit Öl bei 200 °C etwa 25 Minuten rösten.|Tempeh in der Pfanne anbraten, Brokkoli kurz mitgaren.|Mit Sojasauce abschmecken.","Dice the sweet potatoes and roast with oil at 200 °C for about 25 minutes.|Pan-fry the tempeh and cook the broccoli briefly.|Season with soy sauce."],
+l8:["Linsen etwa 15 Minuten gar kochen und abkühlen lassen.|Mit Tomaten, Gurke, Feta und Öl mischen.","Cook the lentils for about 15 minutes and let them cool.|Mix with tomatoes, cucumber, feta and oil."],
+l9:["Paprika halbieren und entkernen.|Gekochte Quinoa mit Bohnen, Feta und Tomaten mischen und einfüllen.|Bei 200 °C etwa 25 Minuten backen.","Halve and deseed the peppers.|Mix cooked quinoa with beans, feta and tomatoes and fill the peppers.|Bake at 200 °C for about 25 minutes."],
+d1:["Zwiebel und Karotte anschwitzen, Linsen und Tomaten mit etwas Wasser etwa 20 Minuten köcheln.|Nudeln kochen und mit der Sauce mischen.","Sauté onion and carrot, then simmer with lentils, tomatoes and a little water for about 20 minutes.|Cook the pasta and toss with the sauce."],
+d2:["Currypaste anrösten, Kichererbsen, Tomaten und Kokosmilch zugeben und 15 Minuten köcheln.|Spinat unterheben und mit gekochtem Reis servieren.","Fry the curry paste, add chickpeas, tomatoes and coconut milk and simmer 15 minutes.|Fold in the spinach and serve with cooked rice."],
+d3:["Tofu würfeln und mit Sojasauce marinieren.|Mit Zucchini und Paprika auf einem Blech bei 200 °C etwa 25 Minuten backen.|Mit Reis servieren.","Dice the tofu and marinate in soy sauce.|Bake with zucchini and pepper on a tray at 200 °C for about 25 minutes.|Serve with rice."],
+d4:["Zwiebel und Paprika anbraten, Tomaten zugeben und 10 Minuten köcheln.|Mulden formen, Eier hineingleiten lassen und abgedeckt stocken lassen.|Mit Feta und Brot servieren.","Fry onion and pepper, add tomatoes and simmer 10 minutes.|Make wells, slide in the eggs and cook covered until set.|Serve with feta and bread."],
+d5:["Zucchini und Pilze anbraten.|Verquirlte Eier darübergießen, Feta zugeben und zugedeckt stocken lassen.","Fry the zucchini and mushrooms.|Pour over the beaten eggs, add feta and cook covered until set."],
+d6:["Reis kochen.|Tempeh in der Pfanne anbraten, Brokkoli und Paprika zugeben.|Mit Sojasauce abschmecken.","Cook the rice.|Pan-fry the tempeh and add broccoli and pepper.|Season with soy sauce."],
+d7:["Nudeln kochen.|Pilze in Öl anbraten, Spinat zusammenfallen lassen.|Mit den Nudeln mischen und Feta darüber bröseln.","Cook the pasta.|Fry the mushrooms in oil and wilt the spinach.|Toss with the pasta and crumble feta on top."],
+d8:["Süßkartoffeln würfeln und mit Zwiebel und Paprika anbraten.|Bohnen und Tomaten zugeben und etwa 25 Minuten köcheln.","Dice the sweet potatoes and fry with onion and pepper.|Add beans and tomatoes and simmer for about 25 minutes."],
+d9:["Zwiebel, Karotte und Süßkartoffel in Öl anschwitzen.|Linsen, Tomaten und Wasser zugeben, etwa 20 Minuten köcheln und nach Wunsch pürieren.","Sauté onion, carrot and sweet potato in oil.|Add lentils, tomatoes and water, simmer about 20 minutes and blend if you like."]};
+const R=[["b1","Overnight Oats mit Beeren","Berry overnight oats","b",5,[["oat",60],["skyr",150],["chia",10],["berry",80]]],
+["b2","Skyr-Bowl mit Walnüssen","Skyr bowl with walnuts","b",5,[["skyr",250],["nuts",20],["banana",1],["oat",30]]],
+["b3","Rührei auf Vollkornbrot","Scrambled eggs on toast","b",10,[["egg",3],["bread",60],["tom",80],["oil",5]]],
+["b4","Erdnussmus-Porridge","Peanut butter porridge","b",8,[["oat",70],["pb",20],["banana",1]]],
+["b5","Hüttenkäse-Toast","Cottage cheese toast","b",5,[["cott",150],["bread",70],["cuc",60],["tom",60]]],
+["b6","Spinat-Feta-Omelett","Spinach feta omelette","b",10,[["egg",3],["spin",60],["feta",30],["oil",5]]],
+["b7","Chia-Skyr-Pudding","Chia skyr pudding","b",5,[["chia",30],["skyr",100],["berry",80],["nuts",10]]],
+["l1","Kichererbsen-Quinoa-Bowl","Chickpea quinoa bowl","l",20,[["chick",120],["quin",60],["cuc",80],["pep",80],["feta",40],["oil",5]]],
+["l2","Rotes Linsen-Dal mit Reis","Red lentil dal with rice","l",30,[["lent",80],["rice",60],["coco",80],["onion",50],["curry",15],["spin",50]]],
+["l3","Tofu-Gemüse-Reis-Bowl","Tofu vegetable rice bowl","l",25,[["tofu",150],["rice",60],["broc",150],["soy",15],["carr",60]]],
+["l4","Schwarze-Bohnen-Bowl","Black bean burrito bowl","l",20,[["bean",120],["rice",60],["pep",80],["tom",80],["onion",30],["skyr",50]]],
+["l5","Edamame-Nudelsalat","Edamame pasta salad","l",20,[["edam",100],["pasta",70],["cuc",80],["pep",60],["soy",10]]],
+["l6","Hummus-Quinoa-Bowl","Hummus quinoa bowl","l",15,[["hum",80],["chick",100],["quin",50],["carr",80],["cuc",60]]],
+["l7","Tempeh-Süßkartoffel-Bowl","Tempeh sweet potato bowl","l",35,[["tempeh",120],["sweet",200],["broc",100],["soy",15],["oil",5]]],
+["l8","Feta-Linsensalat","Lentil feta salad","l",25,[["lent",70],["feta",50],["tom",100],["cuc",80],["oil",10]]],
+["l9","Gefüllte Paprika mit Quinoa","Quinoa stuffed peppers","l",40,[["pep",200],["quin",50],["bean",80],["feta",40],["tomc",100]]],
+["d1","Pasta mit Linsen-Bolognese","Pasta with lentil bolognese","d",30,[["pasta",90],["lent",60],["tomc",150],["onion",50],["carr",60],["oil",5]]],
+["d2","Kichererbsen-Curry","Chickpea curry","d",30,[["chick",150],["coco",100],["tomc",100],["curry",15],["spin",60],["rice",60]]],
+["d3","Ofentofu mit Gemüse","Baked tofu with vegetables","d",35,[["tofu",180],["zuc",150],["pep",100],["soy",15],["rice",60]]],
+["d4","Shakshuka","Shakshuka","d",25,[["egg",3],["tomc",200],["pep",100],["onion",50],["feta",30],["bread",50]]],
+["d5","Gemüse-Frittata","Vegetable frittata","d",25,[["egg",4],["zuc",100],["mush",80],["feta",40],["oil",5]]],
+["d6","Tempeh-Gemüse-Pfanne","Tempeh stir-fry","d",25,[["tempeh",150],["broc",150],["pep",80],["soy",15],["rice",60]]],
+["d7","Pilz-Spinat-Pasta mit Feta","Mushroom spinach pasta with feta","d",20,[["pasta",90],["mush",150],["spin",100],["feta",50],["oil",5]]],
+["d8","Süßkartoffel-Bohnen-Chili","Sweet potato bean chili","d",35,[["sweet",200],["bean",150],["tomc",150],["onion",50],["pep",80]]],
+["d9","Rote-Linsen-Suppe","Red lentil soup","d",30,[["lent",70],["carr",100],["onion",50],["tomc",100],["sweet",100],["oil",5]]]
+].map(([id,de,en,s,t,i])=>({id,n:[de,en],s,t,i,mp:s==="l"||["d1","d2","d8","d9"].includes(id),st:(ST[id]||["",""]).map(x=>x?x.split("|"):[])}));
+const K="mealmate.v1";
+const def=()=>({lang:(navigator.language||"").slice(0,2)==="de"?"de":"en",seed:0,por:1,plan:null,done:{},skip:{},chk:{},man:[],pan:{},pd:{},fav:{},cr:[],ci:[],sp:3,tg:[60,45],wk:""});
+let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){S=def()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),L=()=>S.lang==="de"?0:1,t=k=>T[S.lang][k]||k,rc=id=>R.find(r=>r.id===id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nm=r=>r.n[L()],prot=r=>r.i.reduce((a,[g,q])=>a+(I[g][4]==="pc"?q*(I[g][3]||0):q/100*(I[g][3]||0)),0),pr=r=>(r.i.some(([g])=>I[g][3]==null)?"≥":"≈")+Math.round(prot(r));
+const fq=(u,q)=>{if(u==="pc")return q+" "+t("pc");let v=u,n=q;if(q>=1000){n=q/1000;v=u==="g"?"kg":"l"}n=Math.round(n*10)/10;return String(n).replace(".",S.lang==="de"?",":".")+" "+v};
+const hs=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const TI=(new Date().getDay()+6)%7;
+let tab="today",sh=null,flt="all",q="",po=false,msg="";
+// planner: deterministic scoring, variation only via the user-triggered seed
+function sc(r,slot,day,plan){let v=prot(r)/4+(slot==="b"?-r.t/2:slot==="l"?(r.mp?4:-2):-r.t/8);const k0=SL.indexOf(slot);
+ plan.forEach((p,d)=>p.forEach((id,k)=>{if(!id||(d===day&&k===k0))return;const o=rc(id);if(id===r.id)v-=Math.abs(d-day)<=2?25:8;else if(o.s!=="b"&&r.s!=="b")v+=.6*r.i.filter(([g])=>o.i.some(([h])=>h===g)).length}));
+ r.i.forEach(([g])=>{if(S.pan[g]>0)v+=2});return v+hs(r.id+day+slot+S.seed)%30/10}
+const rank=(slot,day)=>R.filter(r=>r.s===slot).map(r=>[sc(r,slot,day,S.plan),r]).sort((a,b)=>b[0]-a[0]||(a[1].id<b[1].id?-1:1)).map(x=>x[1]);
+function gen(ds){const p=S.plan=S.plan||[...Array(7)].map(()=>[null,null,null]);ds.forEach(d=>{p[d]=[null,null,null];[0,1,2].forEach(k=>{delete S.done[d+"-"+k];delete S.skip[d+"-"+k]})});ds.forEach(d=>SL.forEach((s,k)=>{p[d][k]=rank(s,d)[0].id}))}
+const mon=()=>{const d=new Date();d.setDate(d.getDate()-TI);return d.toISOString().slice(0,10)};
+let ed=null,cf="",xo=false,xsel="";
+const vi=x=>x&&typeof x.id==="string"&&x.id[0]==="x"&&Array.isArray(x.v)&&typeof x.v[0]==="string"&&typeof x.v[1]==="string"&&CAT.includes(x.v[2])&&(x.v[3]===null||x.v[3]>=0)&&["g","ml","pc"].includes(x.v[4]);
+const setCi=a=>{Object.keys(I).forEach(k=>{if(k[0]==="x")delete I[k]});const v=(Array.isArray(a)?a:[]).filter(vi).map(x=>({id:x.id,v:[x.v[0],x.v[1],x.v[2],x.v[3],x.v[4]]}));v.forEach(x=>I[x.id]=x.v);return v};
+const vr=x=>x&&typeof x.id==="string"&&x.id[0]==="c"&&Array.isArray(x.n)&&SL.includes(x.s)&&x.t>0&&Array.isArray(x.i)&&x.i.length&&x.i.every(y=>Array.isArray(y)&&I[y[0]]&&y[1]>0);
+const setCr=a=>{for(let i=R.length-1;i>=0;i--)if(R[i].id[0]==="c")R.splice(i,1);const v=(Array.isArray(a)?a:[]).filter(vr).map(x=>({id:x.id,n:[String(x.n[0]),String(x.n[1]||x.n[0])],s:x.s,t:x.t,i:x.i,mp:!!x.mp,st:Array.isArray(x.st)?x.st:[[],[]]}));R.push(...v);return v};
+const ingOpts=sel=>Object.keys(I).sort((a,b)=>I[a][L()].localeCompare(I[b][L()])).map(g=>`<option value="${g}" ${g===sel?"selected":""}>${I[g][L()]}</option>`).join("");
+const sync=()=>{if(sh&&sh.t==="ed"&&$("#en")){ed.n=$("#en").value;ed.s=$("#es").value;ed.t=+$("#et").value||0;ed.mp=$("#em").checked;ed.st=$("#est").value}};
+const rx=r=>{const s=(r.st||[])[L()]||[],cu=r.id[0]==="c";return(s.length?`<h2>${t("steps")}</h2>`+s.map((x,i)=>`<div class="it" style="align-items:flex-start;padding:10px 0"><b class="sr" style="width:22px">${i+1}</b><span>${esc(x)}</span></div>`).join(""):"")+`<div class="r wr">`+(cu?`<button class="b" data-a="ed" data-v="${r.id}">${t("edit")}</button><button class="b ${cf===r.id?"f":""}" data-a="rd" data-v="${r.id}">${cf===r.id?t("sure"):t("del")}</button>`:`<button class="b" data-a="dup" data-v="${r.id}">${t("dup")}</button>`)+`</div>`};
+const edHtml=()=>{const e=ed;return `<h2 style="margin-top:0">${t(e.id?"edit":"newr")}</h2><input type="text" id="en" value="${esc(e.n)}" placeholder="${t("rname")}"><div class="r wr"><select id="es" style="flex:1">${SL.map(s=>`<option value="${s}" ${e.s===s?"selected":""}>${t(s)}</option>`).join("")}</select><input type="number" id="et" min="1" value="${e.t}" style="width:100px" aria-label="${t("min")}"><label class="r"><input type="checkbox" id="em" ${e.mp?"checked":""} style="width:22px;height:22px;accent-color:var(--g)">${t("mpok")}</label></div><h2>${t("ing")}</h2>`+e.i.map(([g,q],k)=>`<div class="it"><span>${I[g][L()]}</span><b>${fq(I[g][4],q)}</b><button class="b" data-a="er" data-v="${k}" aria-label="delete">${ic("x")}</button></div>`).join("")+`<div class="r wr"><select id="eg" style="flex:1">${ingOpts(xsel)}</select><input type="number" id="eq" min="1" placeholder="g / ml / ${t("pc")}" style="width:110px"><button class="b" data-a="ea">${t("add")}</button></div><details ${xo?"open":""} style="margin-top:8px"><summary>${t("newi")}</summary><div class="r wr"><input type="text" id="xn" placeholder="${t("rname")}"><select id="xc" style="flex:1">${CAT.map(c=>`<option value="${c}">${CN[c][L()]}</option>`).join("")}</select><select id="xu" style="width:90px"><option>g</option><option>ml</option><option value="pc">${t("pc")}</option></select><input type="number" id="xp" min="0" step="0.1" placeholder="${t("pp")}"><button class="b" data-a="ax">${t("add")}</button></div><small>${t("pnote")}</small></details><h2>${t("steps")}</h2><textarea id="est" rows="4" placeholder="${t("stph")}">${esc(e.st)}</textarea><small>${msg}</small><button class="b f" style="width:100%;margin-top:12px" data-a="sv">${t("save")}</button>`};
+S.ci=setCi(S.ci);S.cr=setCr(S.cr);
+if(!(Array.isArray(S.plan)&&S.plan.length===7&&S.plan.every(p=>Array.isArray(p)&&p.length===3&&p.every(rc)))){S.plan=null}
+if(S.wk!==mon()){S.wk=mon();S.plan=null;S.done={};S.skip={};S.chk={};S.pd={}}
+if(!S.plan)gen([0,1,2,3,4,5,6]);save();
+const list=()=>{const m={};S.plan.forEach((p,d)=>p.forEach((id,k)=>{if(S.skip[d+"-"+k])return;rc(id).i.forEach(([g,q])=>m[g]=(m[g]||0)+q*S.por)}));
+ return Object.keys(m).map(g=>{const q=m[g]-(S.pan[g]||0);return[g,I[g][4]==="pc"?Math.ceil(q):Math.ceil(q/10)*10]}).filter(x=>x[1]>0).sort((a,b)=>I[a[0]][L()].localeCompare(I[b[0]][L()]))};
+const G={grain:["rice","quin","pasta"],veg:["broc","sweet","pep","zuc","carr","mush"],prot:["tofu","tempeh"],leg:["lent","chick","bean","edam"],sauce:["hum","curry","coco","tomc","soy"]};
+function prep(s){const days=s?[...Array(7-S.sp)].map((_,i)=>S.sp+i):[...Array(S.sp)].map((_,i)=>i),tot={};let n=0;
+ days.forEach(d=>S.plan[d].forEach((id,k)=>{const r=rc(id);if(!r.mp||S.skip[d+"-"+k]||S.done[d+"-"+k])return;n++;r.i.forEach(([g,q])=>tot[g]=(tot[g]||0)+q*S.por)}));
+ const has=g=>G[g].some(x=>tot[x]),sum=g=>G[g].filter(x=>tot[x]).map(x=>I[x][L()]+" "+fq(I[x][4],tot[x])).join(", ");
+ const vg=G.veg.reduce((a,x)=>a+(tot[x]||0),0),tk=[];
+ if(has("veg"))tk.push(["oven","oven","",1,0],["chop","chop",sum("veg"),5+Math.ceil(vg/150)*2,0]);
+ if(has("grain"))tk.push(["grain","grain",sum("grain"),3,20]);
+ if(has("veg"))tk.push(["roast","roast",sum("veg"),3,25]);
+ if(has("prot"))tk.push(["prot","protn",sum("prot"),10,0]);
+ if(has("leg"))tk.push(["leg","leg",sum("leg"),4,tot.lent?15:0]);
+ if(has("sauce"))tk.push(["sauce","sauce",sum("sauce"),6,0]);
+ if(n)tk.push(["port","port","",6+n,0]);
+ const act=tk.reduce((a,x)=>a+x[3],0),mp=Math.max(0,...tk.map(x=>x[4])),ch=tk.find(x=>x[0]==="chop"),pt=tk.find(x=>x[0]==="port");
+ const dur=Math.max(act,(ch?1+ch[3]:0)+mp+(pt?pt[3]:0));
+ const ut=["box"];if(has("grain")||has("leg"))ut.unshift("pot");if(has("veg"))ut.unshift("sheet","knife");if(has("prot")||has("sauce"))ut.unshift("pan2");
+ return{n,tk,act,dur,ut:ut.map(t)}}
+const cls=(d,k)=>S.done[d+"-"+k]?"dn":S.skip[d+"-"+k]?"sk":"";
+const hd=(a,b)=>`<div class="r"><div class="g1"><h1>${a}</h1><small>${b||""}</small></div><button class="b" data-a="set" aria-label="${t("set")}">${ic("sliders")}</button></div>`;
+const mc=(d,k)=>{const r=rc(S.plan[d][k]),key=d+"-"+k;return `<div class="c"><div class="r ${cls(d,k)}"><div class="g1"><div class="sl">${EM[k]}${t(SL[k])}</div><b class="sr">${esc(nm(r))}</b><small>${r.t} ${t("min")} · ${pr(r)} g ${t("prot")}</small></div></div><div class="r wr"><button class="b" data-a="open" data-v="${r.id}">${t("open")}</button><button class="b" data-a="swap" data-v="${d},${k}">${t("swap")}</button><button class="b" data-a="mvs" data-v="${d},${k}" aria-label="${t("move")}">${ic("move")}</button><button class="b ${S.done[key]?"f":""}" data-a="eat" data-v="${key}" aria-label="done">${ic("check")}</button><button class="b ${S.skip[key]?"f":""}" data-a="skp" data-v="${key}" aria-label="skip">${ic("skip")}</button></div></div>`};
+const vToday=()=>{const nx=[0,1,2].find(k=>!S.done[TI+"-"+k]&&!S.skip[TI+"-"+k]),n=list().filter(([g])=>!S.chk[g]).length+S.man.filter(m=>!S.chk["m"+m.id]).length;
+ return hd(t("today"),new Date().toLocaleDateString(S.lang==="de"?"de-DE":"en-GB",{weekday:"long",day:"numeric",month:"long"}))+`<div class="c cur"><small>${t("nx")}</small><b>${nx==null?"–":esc(nm(rc(S.plan[TI][nx])))}</b><small>${n} ${t("left")}</small></div>`+[0,1,2].map(k=>mc(TI,k)).join("")};
+const vWeek=()=>hd(t("week"))+`<button class="b f" style="width:100%;margin:8px 0" data-a="gen">${t("gen")}</button>`+DN[0].map((_,d)=>`<div class="c ${d===TI?"cur":""}"><div class="r"><b class="g1">${DN[L()][d]}</b><button class="b" data-a="gd" data-v="${d}" aria-label="${t("gd")}">${ic("regen")}</button></div>`+[0,1,2].map(k=>{const r=rc(S.plan[d][k]);return `<button class="mr ${cls(d,k)}" data-a="swap" data-v="${d},${k}"><span>${EM[k]}</span><span class="g1">${esc(nm(r))}<small>${r.t} ${t("min")} · ${pr(r)} g</small></span>${ic("chev")}</button>`}).join("")+`</div>`).join("");
+const vPrep=()=>hd(t("prep"))+[0,1].map(s=>{const p=prep(s);return `<h2>${t(s?"sB":"sA")}: ${DN[L()][s?S.sp:0]} ${t("to")} ${DN[L()][s?6:S.sp-1]}</h2>`+(p.n?`<div class="c"><b>≈ ${p.dur} ${t("min")} ${t("tot")}</b><small>${t("tgt")} ${S.tg[s]} ${t("min")}: ${p.dur>S.tg[s]?t("over"):t("ok2")}</small><small>${p.act} ${t("min")} ${t("act")} · ${t("ut")}: ${p.ut.join(", ")}</small></div><div class="c">`+p.tk.map(([id,lb,dt,a])=>{const key=s+id;return `<label class="it ${S.pd[key]?"x":""}"><input type="checkbox" data-a="pt" data-v="${key}" ${S.pd[key]?"checked":""}><span>${t(lb)}<small>${esc(dt)}</small></span><small>${a} ${t("min")}</small></label>`}).join("")+`</div>`:`<small>${t("np")}</small>`)}).join("")+`<div class="c"><b>${t("st")}</b><small>${t("stx")}</small></div>`;
+const vShop=()=>{const by={};list().forEach(([g,q])=>(by[I[g][2]]=by[I[g][2]]||[]).push([g,q]));let h=hd(t("shop")),any=false;
+ CAT.forEach(c=>{const m=c==="m"?S.man:[];if(!(by[c]||m.length))return;any=true;h+=`<h2>${CN[c][L()]}</h2><div class="c">`+(by[c]||[]).map(([g,q])=>`<label class="it ${S.chk[g]?"x":""}"><input type="checkbox" data-a="ck" data-v="${g}" ${S.chk[g]?"checked":""}><span>${I[g][L()]}</span><b>${fq(I[g][4],q)}</b></label>`).join("")+m.map(x=>`<div class="it ${S.chk["m"+x.id]?"x":""}"><input type="checkbox" data-a="ck" data-v="m${x.id}" ${S.chk["m"+x.id]?"checked":""}><span>${esc(x.txt)}</span><button class="b" data-a="md" data-v="${x.id}" aria-label="delete">${ic("x")}</button></div>`).join("")+`</div>`});
+ if(!any)h+=`<small>${t("none")}</small>`;
+ h+=`<div class="c"><div class="r"><input type="text" id="mi" placeholder="${t("man")}"><button class="b f" data-a="ma">${t("add")}</button></div></div><details class="c" ${po?"open":""}><summary><b>${t("pan")}</b></summary><div class="r wr"><select id="ps">${Object.keys(I).sort((a,b)=>I[a][L()].localeCompare(I[b][L()])).map(g=>`<option value="${g}">${I[g][L()]}</option>`).join("")}</select><input type="number" id="pq" min="1" placeholder="g / ml / ${t("pc")}"><button class="b f" data-a="pa">${t("add")}</button></div>`+Object.keys(S.pan).map(g=>`<div class="it"><span>${I[g][L()]}</span><b>${fq(I[g][4],S.pan[g])}</b><button class="b" data-a="pd" data-v="${g}" aria-label="delete">${ic("x")}</button></div>`).join("")+`</details>`;return h};
+const rl=()=>R.filter(r=>(flt==="all"||(flt==="fav"?S.fav[r.id]:r.s===flt))&&nm(r).toLowerCase().includes(q.toLowerCase())).map(r=>`<button class="mr" data-a="open" data-v="${r.id}"><span class="em">${SE[r.s]}</span><span class="g1">${esc(nm(r))}<small>${r.t} ${t("min")} · ${pr(r)} g ${t("prot")}</small></span>${S.fav[r.id]?ic("star",1):""}</button>`).join("");
+const vRec=()=>hd(t("rec"))+`<input type="text" id="sq" placeholder="${t("srch")}" value="${esc(q)}"><div class="ch" style="margin:8px 0">`+[["all",t("all")],["b",t("b")],["l",t("l")],["d",t("d")],["fav",ic("star")]].map(([k,n])=>`<button class="b ${flt===k?"f":""}" data-a="fl" data-v="${k}">${n}</button>`).join("")+`</div><button class="b f" style="width:100%;margin:4px 0 8px" data-a="nw">${t("newr")}</button><div id="rl">${rl()}</div>`;
+function sheet(){if(!sh)return"";let h="";
+ if(sh.t==="rec"){const r=rc(sh.id);h=`<div class="r"><h1 class="g1" style="font-size:24px">${esc(nm(r))}</h1><button class="b" data-a="fv" data-v="${r.id}" aria-label="favourite">${ic("star",!!S.fav[r.id])}</button></div><small>${r.t} ${t("min")} · ${pr(r)} g ${t("prot")}</small><small>${t("est")}</small><h2>${t("ing")} (${S.por} ${t("por")})</h2>`+r.i.map(([g,q])=>`<div class="it"><span>${I[g][L()]}</span><b>${fq(I[g][4],q*S.por)}</b></div>`).join("")+rx(r)}
+ else if(sh.t==="swap"){const cur=S.plan[sh.d][sh.k];h=`<h2 style="margin-top:0">${t(SL[sh.k])}, ${DN[L()][sh.d]}</h2><button class="b" data-a="mvs" data-v="${sh.d},${sh.k}">${ic("move")}${t("move")}</button>`+rank(SL[sh.k],sh.d).map(r=>`<button class="mr ${r.id===cur?"cur":""}" data-a="pk" data-v="${sh.d},${sh.k},${r.id}"><span class="g1">${esc(nm(r))}<small>${r.t} ${t("min")} · ${pr(r)} g ${t("prot")}</small></span>${r.id===cur?ic("check"):""}</button>`).join("")}
+ else if(sh.t==="mv"){h=`<h2 style="margin-top:0">${t("move")}: ${esc(nm(rc(S.plan[sh.d][sh.k])))}</h2>`+DN[0].map((_,d)=>d===sh.d?"":`<button class="mr" data-a="mvt" data-v="${sh.d},${sh.k},${d}"><span class="g1">${DN[L()][d]}<small>${esc(nm(rc(S.plan[d][sh.k])))}</small></span>${ic("move")}</button>`).join("")}
+ else if(sh.t==="ed"){h=edHtml()}
+ else{h=`<h2 style="margin-top:0">${t("set")}</h2><b>${t("lang")}</b><div class="r wr"><button class="b ${S.lang==="de"?"f":""}" data-a="ln" data-v="de">Deutsch</button><button class="b ${S.lang==="en"?"f":""}" data-a="ln" data-v="en">English</button></div><div class="r" style="margin:14px 0"><b class="g1">${t("por")}</b><button class="b" data-a="pm" data-v="-1">−</button><b>${S.por}</b><button class="b" data-a="pm" data-v="1">+</button></div><b>${t("prep")}</b><div class="r" style="margin:8px 0"><span class="g1">${t("split")}</span><button class="b" data-a="sp" data-v="-1">−</button><b>${DN[L()][S.sp]}</b><button class="b" data-a="sp" data-v="1">+</button></div>${[0,1].map(x=>`<div class="r" style="margin:8px 0"><span class="g1">${t("tgt")} ${x?"B":"A"}</span><button class="b" data-a="tg" data-v="${x},-5">−</button><b>${S.tg[x]} ${t("min")}</b><button class="b" data-a="tg" data-v="${x},5">+</button></div>`).join("")}<b>${t("ex")}</b><textarea id="ex" readonly rows="3">${esc(JSON.stringify(S))}</textarea><div class="r wr"><button class="b" data-a="cp">${t("cp")}</button></div><b>${t("im")}</b><textarea id="imp" rows="3"></textarea><div class="r wr"><button class="b" data-a="imp">${t("im")}</button></div><small>${msg}</small><small>${t("est")}. ${t("note")}</small>`}
+ return `<div class="sh" data-a="bg"><div>${h}<button class="b f" style="width:100%;margin-top:14px" data-a="cl">${t("ok")}</button></div></div>`}
+function render(){const y=scrollY,v={today:vToday,week:vWeek,prep:vPrep,shop:vShop,rec:vRec}[tab];document.documentElement.lang=S.lang;
+ $("#app").innerHTML=v();$("#nav").innerHTML=["today","week","prep","shop","rec"].map(k=>`<button class="${tab===k?"on":""}" data-a="tab" data-v="${k}"><span>${ic(k,0,24)}</span>${t(k)}</button>`).join("");$("#sh").innerHTML=sheet();scrollTo(0,y)}
+const tg=(o,k)=>{o[k]?delete o[k]:o[k]=1};
+const A={tab:v=>{tab=v;sh=null;scrollTo(0,0)},set:()=>{msg="";sh={t:"set"}},open:v=>{cf="";sh={t:"rec",id:v}},
+ nw:()=>{xo=false;ed={id:"",n:"",s:"l",t:20,mp:false,i:[],st:""};msg="";sh={t:"ed"}},
+ ed:v=>{xo=false;const r=rc(v);ed={id:v,n:r.n[L()],s:r.s,t:r.t,mp:r.mp,i:r.i.map(x=>[...x]),st:((r.st||[])[L()]||[]).join("\n")};msg="";sh={t:"ed"}},
+ dup:v=>{A.ed(v);ed.id=""},ea:()=>{const n=Math.round(+$("#eq").value);if(n>0)ed.i.push([$("#eg").value,n])},er:v=>{ed.i.splice(+v,1)},
+ ax:()=>{const nv=$("#xn").value.trim();if(!nv)return;const p=$("#xp").value,id="x"+Date.now();S.ci.push({id,v:[nv,nv,$("#xc").value,p===""?null:Math.max(0,+p),$("#xu").value]});S.ci=setCi(S.ci);xsel=id;xo=true},
+ mvs:v=>{const[d,k]=v.split(",").map(Number);sh={t:"mv",d,k}},
+ mvt:v=>{const[a,k,b]=v.split(",").map(Number),p=S.plan;[p[a][k],p[b][k]]=[p[b][k],p[a][k]];[a,b].forEach(d=>{delete S.done[d+"-"+k];delete S.skip[d+"-"+k]});sh=null},
+ sp:v=>{S.sp=Math.min(4,Math.max(2,S.sp+ +v))},tg:v=>{const[x,d]=v.split(",").map(Number);S.tg[x]=Math.min(180,Math.max(15,S.tg[x]+d))},
+ sv:()=>{const nv=ed.n.trim();if(!nv||!ed.i.length||!(ed.t>0)){msg=t("need");return}const ln=ed.st.split("\n").map(x=>x.trim()).filter(Boolean),r={id:ed.id||"c"+Date.now(),n:[nv,nv],s:ed.s,t:Math.round(ed.t),i:ed.i,mp:ed.mp,st:[ln,ln]},k=S.cr.findIndex(x=>x.id===r.id);if(k>=0)S.cr[k]=r;else S.cr.push(r);S.cr=setCr(S.cr);sh={t:"rec",id:r.id}},
+ rd:v=>{if(cf!==v){cf=v;return}cf="";S.cr=setCr(S.cr.filter(x=>x.id!==v));delete S.fav[v];S.plan.forEach((p,d)=>p.forEach((id,k)=>{if(id===v)p[k]=rank(SL[k],d)[0].id}));sh=null},
+ swap:v=>{const[d,k]=v.split(",");sh={t:"swap",d:+d,k:+k}},
+ pk:v=>{const[d,k,id]=v.split(",");S.plan[d][k]=id;delete S.done[d+"-"+k];delete S.skip[d+"-"+k];sh=null},
+ eat:v=>{tg(S.done,v);delete S.skip[v]},skp:v=>{tg(S.skip,v);delete S.done[v]},gen:()=>{S.seed++;gen([0,1,2,3,4,5,6])},gd:v=>{S.seed++;gen([+v])},
+ cl:()=>sh=null,bg:()=>sh=null,fv:v=>tg(S.fav,v),fl:v=>flt=v,ck:v=>tg(S.chk,v),pt:v=>tg(S.pd,v),
+ ma:()=>{const x=$("#mi").value.trim();if(x)S.man.push({id:Date.now(),txt:x})},md:v=>{S.man=S.man.filter(m=>String(m.id)!==v);delete S.chk["m"+v]},
+ pa:()=>{const n=Math.round(+$("#pq").value);if(n>0)S.pan[$("#ps").value]=n;po=true},pd:v=>{delete S.pan[v];po=true},
+ ln:v=>S.lang=v,pm:v=>S.por=Math.min(6,Math.max(1,S.por+ +v)),
+ cp:()=>{const e=$("#ex");e.select();try{navigator.clipboard.writeText(e.value)}catch(x){}},
+ imp:()=>{try{const o=JSON.parse($("#imp").value);if(!o||typeof o!=="object")throw 0;const n=Object.assign(def(),o),ci=setCi(n.ci),cr=setCr(n.cr);if(!(Array.isArray(n.plan)&&n.plan.length===7&&n.plan.every(p=>Array.isArray(p)&&p.length===3&&p.every(rc))))throw 0;if(![2,3,4].includes(n.sp))n.sp=3;if(!(Array.isArray(n.tg)&&n.tg.length===2&&n.tg.every(x=>x>=15&&x<=180)))n.tg=[60,45];S=n;S.ci=ci;S.cr=cr;S.wk=mon();msg=t("imok")}catch(x){setCi(S.ci);setCr(S.cr);msg=t("imer")}}};
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;if(el.dataset.a==="bg"&&e.target!==el)return;const f=A[el.dataset.a];if(!f)return;sync();f(el.dataset.v);save();render()});
+document.addEventListener("input",e=>{if(e.target.id==="sq"){q=e.target.value;$("#rl").innerHTML=rl()}});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script></body></html>
